@@ -76,6 +76,10 @@ export default config({
           directory: 'src/assets/journal',
           publicPath: '/src/assets/journal/',
         }),
+        coverAlt: fields.text({
+          label: 'Cover alt text',
+          description: 'Alt text and caption for the cover image. Defaults to the article title.',
+        }),
         gallery: fields.array(
           fields.object({
             image: fields.image({
