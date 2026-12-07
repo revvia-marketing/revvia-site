@@ -21,6 +21,7 @@ const journal = defineCollection({
     date: z.coerce.date(),
     excerpt: z.string(),
     coverImage: z.string().optional(),
+    coverAlt: z.string().optional(),
     gallery: z
       .array(z.object({ image: z.string(), caption: z.string().optional() }))
       .default([]),

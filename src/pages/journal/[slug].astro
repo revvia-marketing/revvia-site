@@ -78,8 +78,9 @@ const schemas = [
 
     <div class="post-body">
       {cover && (
-        <figure class="post-cover">
-          <Image src={cover} alt={d.title} widths={[480, 800, 1080, 1440]} sizes="(max-width: 760px) 100vw, 720px" quality={85} />
+        <figure class:list={['post-cover', d.coverAlt && 'has-caption']}>
+          <Image src={cover} alt={d.coverAlt || d.title} widths={[480, 800, 1080, 1440]} sizes="(max-width: 760px) 100vw, 720px" quality={85} />
+          {d.coverAlt && <figcaption>{d.coverAlt}</figcaption>}
         </figure>
       )}
       <div class="prose">
@@ -133,6 +134,9 @@ const schemas = [
   .post-body { max-width: 720px; margin: 0 auto; padding: 36px 28px 8px; }
   .post-cover { margin: 0 0 36px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
   .post-cover :global(img) { width: 100%; height: auto; display: block; }
+  .post-cover.has-caption { overflow: visible; border: 0; border-radius: 0; }
+  .post-cover.has-caption :global(img) { border-radius: 18px; border: 1px solid var(--line); }
+  .post-cover figcaption { color: var(--muted-2); font-size: 13px; line-height: 1.5; margin-top: 8px; }
 
   .post-gallery { padding: 10px 28px 0; }
   .pg-in { max-width: 900px; margin: 0 auto; }
